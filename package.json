@@ -1,0 +1,16 @@
+{
+  "name": "sunmao",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild src/three-node.mjs --bundle --minify --platform=node --outfile=dist/three-node.cjs && esbuild src/app.js --bundle --minify --define:process.browser=true --outfile=dist/app.js",
+    "test": "node tests/check.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>榫卯 · 参数化古建筑生成器</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+        >
+          <path
+            d="M5 13L20 5 35 13 20 21zM5 13v14l15 8 15-8V13M20 21v14M12 9v8l8 4 8-4v-8M12 31v-8l-7-4M28 31v-8l7-4M16 15l8-4"
+          />
+        </svg>
+        <h1>榫卯</h1>
+        <span>参数化古建筑生成器</span>
+      </div>
+      <nav>
+        <button id="share" data-i="share">分享</button
+        ><button id="shot" data-i="camera">截图</button
+        ><button id="export" class="primary" data-i="download">
+          导出 <small>⌄</small>
+        </button>
+        <div class="menu" hidden>
+          <button id="glb">三维模型 <b>GLB</b></button
+          ><button id="mc">MC 方块坐标 <b>JSON</b></button
+          ><small>每米 3 格 · 表面采样，非原生结构</small>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <aside>
+        <div class="bar">
+          <strong><i data-i="sliders"></i>形制参数</strong
+          ><button id="reset" title="恢复当前预设" data-i="reset">重置</button>
+        </div>
+        <div id="fields"></div>
+        <div class="foot">
+          <button id="inventory" data-i="list">
+            构件清单 <b></b><i data-i="arrow"></i>
+          </button>
+        </div>
+      </aside>
+      <section id="stage">
+        <canvas id="ink"></canvas
+        ><canvas id="view" aria-label="建筑三维视图"></canvas>
+        <div class="caption">
+          <div>
+            <span id="seal">壹</span>
+            <h2></h2>
+          </div>
+          <p id="stats"></p>
+        </div>
+        <div id="mode">
+          <button class="active" data-i="cube">建筑</button
+          ><button data-i="joint">榫卯节点</button>
+        </div>
+        <div id="dots" hidden></div>
+        <div id="tools">
+          <button data-i="plus" title="放大"></button
+          ><button data-i="minus" title="缩小"></button
+          ><button data-i="focus" title="视角复位"></button>
+        </div>
+        <div id="bottom">
+          <div id="hint"><i data-i="orbit"></i>拖动旋转 · 滚轮缩放</div>
+          <div id="cards"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="parts">
+      <div class="bar">
+        <strong>构件清单</strong><button data-i="close"></button>
+      </div>
+      <article></article>
+      <button id="copy" data-i="copy" class="primary">复制清单</button>
+    </dialog>
+    <dialog id="joint">
+      <div class="bar">
+        <strong>榫卯节点</strong><button data-i="close"></button>
+      </div>
+      <div id="tabs"></div>
+      <div id="detail"><canvas id="exploded"></canvas><em></em><em></em></div>
+      <article></article>
+      <label id="amount"
+        >合拢<input
+          type="range"
+          min="0"
+          max="100"
+          aria-label="拆解程度"
+        />拆开</label
+      >
+    </dialog>
+    <div id="toast" hidden></div>
+    <dialog id="manual">
+      <div class="bar">请手动复制<button data-i="close"></button></div>
+      <textarea readonly></textarea>
+    </dialog>
+    <script src="dist/app.js"></script>
+  </body>
+</html>
